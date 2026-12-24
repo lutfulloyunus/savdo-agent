@@ -80,3 +80,14 @@ Testlar Claude API'ni chaqirmaydi: asboblar, `/tasdiq` oqimi, ruxsatlar va hisob
 | `report/*` | Kunlik hisobot va n8n uchun HTTP endpoint |
 
 Batafsil tushuntirish: [docs/TUSHUNTIRISH.md](docs/TUSHUNTIRISH.md).
+
+## Serverga joylash (Docker)
+
+```bash
+scp target/savdo-agent.jar deploy/docker-compose.yml server:/opt/savdo-agent/
+# serverda /opt/savdo-agent/.env (chmod 600): ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_CHAT_IDS
+cd /opt/savdo-agent && sudo docker compose up -d
+```
+
+Agent tashqariga port ochmaydi. n8n faqat `127.0.0.1:5680` da: `ssh -L 5680:127.0.0.1:5680 server` → http://localhost:5680.
+Serverdagi workflow URL: `http://agent:8091/report/daily`. Bitta bot tokeni bilan bir vaqtda faqat bitta joyda ishga tushiring.
