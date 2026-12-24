@@ -1,0 +1,37 @@
+# savdo-agent + n8n serverda. Boshqa loyihalardan ajratilgan:
+# o'z tarmog'i, xotira chegarasi, tashqariga faqat 127.0.0.1:5680 (n8n, SSH tunnel orqali ochiladi).
+name: savdo-agent
+
+services:
+  agent:
+    image: eclipse-temurin:21-jre
+    restart: unless-stopped
+    working_dir: /app
+    command: ["java", "-Xmx256m", "-jar", "savdo-agent.jar", "bot"]
+    environment:
+      REPORT_HOST: 0.0.0.0        # faqat ichki docker tarmog'ida ko'rinadi, port ochilmaydi
+      REPORT_PORT: "8091"
+    volumes:
+      - ./savdo-agent.jar:/app/savdo-agent.jar:ro
+      - ./.env:/app/.env:ro
+      - ./data:/app/data
+    mem_limit: 512m
+    cpus: 0.5
+
+  n8n:
+    image: n8nio/n8n:2.50.20
+    restart: unless-stopped
+    environment:
+      GENERIC_TIMEZONE: Asia/Tashkent
+      TZ: Asia/Tashkent
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false"   # faqat SSH tunnel orqali http://localhost:5680
+    ports:
+      - "127.0.0.1:5680:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    mem_limit: 768m
+    cpus: 0.5
+
+volumes:
+  n8n_data:
