@@ -23,7 +23,7 @@
     },
     {
       "parameters": {
-        "url": "http://localhost:8091/report/daily",
+        "url": "http://127.0.0.1:8091/report/daily",
         "options": {
           "timeout": 10000
         }
