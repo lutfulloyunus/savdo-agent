@@ -1,0 +1,17 @@
+# Sirlar: hech qachon git'ga yuklanmaydi
+.env
+.env.*
+!.env.example
+
+# Build va mahalliy baza
+target/
+data/
+*.db
+*.mv.db
+*.trace.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store

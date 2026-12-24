@@ -1,0 +1,80 @@
+{
+  "name": "savdo-agent: kunlik hisobot",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "5a0d6a1e-1b7c-4c39-9d43-0b7f5d1a0001",
+      "name": "Har kuni 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8090/report/daily",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "5a0d6a1e-1b7c-4c39-9d43-0b7f5d1a0002",
+      "name": "Hisobotni olish",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "chatId": "CHAT_ID_NI_YOZING",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "5a0d6a1e-1b7c-4c39-9d43-0b7f5d1a0003",
+      "name": "Telegram'ga yuborish",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [480, 0]
+    }
+  ],
+  "connections": {
+    "Har kuni 09:00": {
+      "main": [
+        [
+          {
+            "node": "Hisobotni olish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hisobotni olish": {
+      "main": [
+        [
+          {
+            "node": "Telegram'ga yuborish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tashkent"
+  },
+  "pinData": {}
+}
