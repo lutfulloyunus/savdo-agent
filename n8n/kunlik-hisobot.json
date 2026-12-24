@@ -20,7 +20,7 @@
     },
     {
       "parameters": {
-        "url": "http://localhost:8090/report/daily",
+        "url": "http://localhost:8091/report/daily",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "options": {

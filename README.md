@@ -56,7 +56,7 @@ Standart model: `claude-opus-5-6` (`CLAUDE_MODEL` bilan o'zgartiriladi). Model s
 1. n8n: `npx n8n` (yoki Docker), keyin http://localhost:5678 ni oching.
 2. Workflows → Import from File → `n8n/kunlik-hisobot.json`.
 3. "Hisobotni olish" tuguni: Header Auth credential yarating (Name: `X-Report-Token`, Value: `.env` dagi `REPORT_TOKEN`).
-   n8n Docker'da bo'lsa, URL'ni `http://host.docker.internal:8090/report/daily` qiling va `.env` da `REPORT_HOST=0.0.0.0` qo'ying.
+   n8n Docker'da bo'lsa, URL'ni `http://host.docker.internal:8091/report/daily` qiling va `.env` da `REPORT_HOST=0.0.0.0` qo'ying.
 4. "Telegram'ga yuborish" tuguni: Telegram credential (bot tokeni) va `chatId` ni kiriting.
 5. "Execute workflow" bilan sinab ko'ring, keyin workflow'ni Active qiling.
 

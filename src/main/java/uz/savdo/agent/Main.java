@@ -115,7 +115,7 @@ public final class Main {
 
         ReportServer server = new ReportServer(
             config.get("REPORT_HOST", "127.0.0.1"),
-            Integer.parseInt(config.get("REPORT_PORT", "8090")),
+            Integer.parseInt(config.get("REPORT_PORT", "8091")),
             config.get("REPORT_TOKEN"),
             report);
         server.start();
