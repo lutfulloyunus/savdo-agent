@@ -47,7 +47,8 @@ public final class TelegramBot {
                     long chatId = message.path("chat").path("id").asLong();
                     String user = message.path("from").path("username").asText("");
                     String text = message.path("text").asText();
-                    workers.submit(() -> reply(chatId, user, text));
+                    System.err.println("Xabar keldi: chat " + chatId);
+                    workers.execute(() -> reply(chatId, user, text));
                 }
             } catch (IOException e) {
                 System.err.println("Telegram bilan aloqa xatosi: " + e.getClass().getSimpleName());
@@ -62,16 +63,18 @@ public final class TelegramBot {
             String answer;
             try {
                 answer = commands.handle(chatId, user, text);
-            } catch (RuntimeException e) {
+            } catch (RuntimeException | Error e) {
                 System.err.println("Javob tayyorlashda xato: " + e);
+                e.printStackTrace();
                 answer = "Kechirasiz, xatolik bo'ldi. Birozdan keyin qayta urinib ko'ring.";
             }
             for (int i = 0; i < answer.length(); i += MAX_MESSAGE) {
                 String part = answer.substring(i, Math.min(answer.length(), i + MAX_MESSAGE));
                 call("sendMessage", Map.of("chat_id", chatId, "text", part), 15);
             }
+            System.err.println("Javob yuborildi: chat " + chatId + ", " + answer.length() + " belgi");
         } catch (IOException e) {
-            System.err.println("Xabar yuborilmadi: " + e.getClass().getSimpleName());
+            System.err.println("Xabar yuborilmadi: " + e.getMessage());
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
