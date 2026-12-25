@@ -1,5 +1,20 @@
 # savdo-agent
 
+[![tests](https://github.com/lutfulloyunus/savdo-agent/actions/workflows/test.yml/badge.svg)](https://github.com/lutfulloyunus/savdo-agent/actions/workflows/test.yml)
+
+A Telegram AI assistant for shop owners. Ask about sales and stock in plain language, and a lead agent splits the question between a sales agent and an inventory agent that query the database.
+
+- **Multi-agent tool use** with the Claude API and the official Java SDK
+- **Numbers come from SQL**, through a fixed set of tools
+- **Human approval**: the agent can only draft a purchase, a person confirms it
+- **Daily report** to Telegram through n8n
+
+Java 21 · Claude API · H2 · Telegram Bot API · n8n · Docker
+
+---
+
+## O'zbekcha
+
 Do'kon egasi uchun Telegram AI yordamchi: savdo va ombor haqida oddiy tilda so'raysiz, agentlar bazadan javob topadi.
 
 - **Bosh agent** savolni bo'lib, **savdo** va **ombor** agentlariga beradi, javoblarini birlashtiradi.
