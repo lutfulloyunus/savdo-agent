@@ -1,5 +1,5 @@
 # savdo-agent + n8n serverda. Boshqa loyihalardan ajratilgan:
-# o'z tarmog'i, xotira chegarasi, tashqariga faqat 127.0.0.1:5680 (n8n, SSH tunnel orqali ochiladi).
+# agent o'z tarmog'ida, port ochmaydi; n8n https://n8n.fabriqerp.uz (Caddy) va 127.0.0.1:5680.
 name: savdo-agent
 
 services:
@@ -25,13 +25,25 @@ services:
       GENERIC_TIMEZONE: Asia/Tashkent
       TZ: Asia/Tashkent
       N8N_DIAGNOSTICS_ENABLED: "false"
-      N8N_SECURE_COOKIE: "false"   # faqat SSH tunnel orqali http://localhost:5680
+      N8N_HOST: n8n.fabriqerp.uz
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://n8n.fabriqerp.uz/
+      N8N_PROXY_HOPS: "1"
     ports:
       - "127.0.0.1:5680:5678"
     volumes:
       - n8n_data:/home/node/.n8n
     mem_limit: 768m
     cpus: 0.5
+    networks:
+      default: {}
+      caddy:
+        aliases: [savdo-n8n]   # Caddy (n8n.fabriqerp.uz) shu nom bilan ulanadi
 
 volumes:
   n8n_data:
+
+networks:
+  caddy:
+    external: true
+    name: erp-prod_default   # serverdagi Caddy tarmog'i; agent bu tarmoqqa ulanmaydi
