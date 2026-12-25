@@ -117,10 +117,11 @@ public final class Main {
             config.get("REPORT_HOST", "127.0.0.1"),
             Integer.parseInt(config.get("REPORT_PORT", "8091")),
             config.get("REPORT_TOKEN"),
-            report);
+            report,
+            team::ask);
         server.start();
         System.out.println("Hisobot endpointi: http://" + config.get("REPORT_HOST", "127.0.0.1") + ":"
-            + server.port() + "/report/daily");
+            + server.port() + "/report/daily (POST /ask)");
 
         BotCommands commands = new BotCommands(allowed, purchases, team::ask, report::build);
         new TelegramBot(token, commands).run();

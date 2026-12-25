@@ -60,6 +60,11 @@ Standart model: `claude-opus-5-6` (`CLAUDE_MODEL` bilan o'zgartiriladi). Model s
 4. "Telegram'ga yuborish" tuguni: Telegram credential (bot tokeni) va `chatId` ni kiriting.
 5. "Execute workflow" bilan sinab ko'ring, keyin workflow'ni Active qiling.
 
+### Savol formasi (n8n → agent)
+
+`n8n/savol-formasi.json`: n8n formasi savolni `POST http://agent:8091/ask` ga yuboradi, javobni formada ko'rsatadi va Telegram'ga nusxa yuboradi.
+`/ask` faqat ichki Docker tarmog'ida ochiq (yoki `127.0.0.1`), `REPORT_TOKEN` berilsa `X-Report-Token` talab qilinadi.
+
 ## Testlar
 
 ```bash

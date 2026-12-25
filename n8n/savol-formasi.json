@@ -1,0 +1,128 @@
+{
+  "name": "savdo-agent: savol formasi",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Savdo agentiga savol",
+        "formDescription": "Do'kon savdosi va ombori haqida oddiy tilda so'rang. Bosh agent savolni savdo va ombor agentlariga bo'lib, bazadan javob topadi.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Savol",
+              "fieldType": "textarea",
+              "placeholder": "Masalan: Eng ko'p sotilgan 3 ta mahsulot qaysi?",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "savol",
+          "buttonLabel": "So'rash"
+        }
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000001",
+      "name": "Savol formasi",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6f1c2b9e-5d4a-4c3b-9a8e-7f6d5c4b3a21"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://agent:8091/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $json['Savol'] }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000002",
+      "name": "Agentdan javob",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "CHAT_ID_NI_YOZING",
+        "text": "={{ '❓ ' + $json.question + '\\n\\n🤖 ' + $json.answer }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000003",
+      "name": "Telegram'ga nusxa",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Javob",
+        "completionMessage": "={{ $('Agentdan javob').item.json.answer }}"
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000004",
+      "name": "Javobni ko'rsatish",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "webhookId": "6f1c2b9e-5d4a-4c3b-9a8e-7f6d5c4b3a22"
+    }
+  ],
+  "connections": {
+    "Savol formasi": {
+      "main": [
+        [
+          {
+            "node": "Agentdan javob",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agentdan javob": {
+      "main": [
+        [
+          {
+            "node": "Telegram'ga nusxa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram'ga nusxa": {
+      "main": [
+        [
+          {
+            "node": "Javobni ko'rsatish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Tashkent"
+  },
+  "pinData": {}
+}
